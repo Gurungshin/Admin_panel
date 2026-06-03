@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resources — LinkFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.ckeditor.com/ckeditor5/39.0.1/classic/ckeditor.js"></script>
+  
+  <style>
+    :root {
+      --bg-main: #ffffff;
+      --border-flat: #eaeaea;
+      --text-main: #111111;
+      --text-muted: #777777;
+      --brand-accent: #336443;
+      --bg-hover: #f9f9f9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: row;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* --- MOBILE HEADER BAR --- */
+    .mobile-header {
+      display: none;
+      width: 100%;
+      height: 60px;
+      border-bottom: 1px solid var(--border-flat);
+      background: #fff;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 100;
+      padding: 0 20px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .menu-toggle {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+
+    /* --- SIDEBAR --- */
+    aside {
+      width: 240px;
+      border-right: 1px solid var(--border-flat);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      height: 100vh;
+      left: 0;
+      top: 0;
+      padding: 32px 16px;
+      background: #fff;
+      transition: transform 0.3s ease;
+      z-index: 90;
+    }
+
+    .logo {
+      font-size: 1.15rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+      margin-bottom: 40px;
+      padding-left: 12px;
+    }
+
+    nav {
+      flex: 1;
+    }
+
+    .nav-label {
+      font-size: 0.725rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      padding: 12px;
+      font-weight: 500;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      border-radius: 6px;
+      transition: all 0.15s ease;
+      margin-bottom: 2px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .nav-item:hover, .nav-item.active {
+      color: var(--text-main);
+      background-color: var(--bg-hover);
+    }
+    
+    .nav-item.active {
+      font-weight: 500;
+    }
+
+    /* Dropdown chevron */
+    .nav-item .chevron {
+      width: 14px;
+      height: 14px;
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .nav-item.open .chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Dropdown sub-items */
+    .nav-dropdown {
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height 0.25s ease;
+    }
+
+    .nav-dropdown.open {
+      max-height: 200px;
+    }
+
+    .nav-sub-item {
+      display: block;
+      padding: 8px 12px 8px 28px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.825rem;
+      border-radius: 6px;
+      transition: all 0.15s ease;
+      margin-bottom: 1px;
+      position: relative;
+    }
+
+    .nav-sub-item::before {
+      content: '';
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--border-flat);
+    }
+
+    .nav-sub-item:hover {
+      color: var(--text-main);
+      background-color: var(--bg-hover);
+    }
+
+    .nav-sub-item:hover::before {
+      background: var(--brand-accent);
+    }
+
+    .nav-sub-item.active {
+      color: var(--brand-accent);
+      font-weight: 500;
+    }
+
+    .nav-sub-item.active::before {
+      background: var(--brand-accent);
+    }
+
+    /* Sidebar footer + logout */
+    .sidebar-footer {
+      padding: 12px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-flat);
+    }
+    .sidebar-footer strong {
+      color: var(--text-main);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .logout-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 9px 12px;
+      width: 100%;
+      background: none;
+      border: 1px solid var(--border-flat);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.825rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+    }
+
+    .logout-btn:hover {
+      background: #fff5f5;
+      border-color: #ffcdd2;
+      color: #c0392b;
+    }
+
+    .logout-btn svg {
+      flex-shrink: 0;
+    }
+
+    /* --- MAIN WORKSPACE --- */
+    main {
+      margin-left: 240px;
+      flex: 1;
+      padding: 60px;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 32px;
+    }
+
+    .title-area h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .title-area p {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: flex-start;
+      padding-top: 8px;
+    }
+
+    .active-session-badge {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--brand-accent);
+      background: #edf4ef;
+      border: 1px solid #c3dbc9;
+      padding: 4px 10px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .context-line {
+      display: flex;
+      gap: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px dashed var(--border-flat);
+      padding-top: 12px;
+    }
+
+    /* --- NEW CONTENT FORM STYLES --- */
+    .resource-form-container {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-group.full-width {
+      width: 100%;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 24px;
+      width: 100%;
+    }
+
+    .form-row .form-group {
+      flex: 1;
+    }
+
+    label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    input[type="text"], input[type="date"] {
+      width: 100%;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 0.875rem;
+      border: 1px solid var(--border-flat);
+      border-radius: 6px;
+      outline: none;
+      color: var(--text-main);
+      transition: border-color 0.15s ease;
+      background: #fff;
+    }
+
+    input[type="text"]:focus, input[type="date"]:focus {
+      border-color: var(--text-main);
+    }
+
+    /* Custom File Upload Styling */
+    .file-dropzone {
+      position: relative;
+      border: 2px dashed var(--border-flat);
+      border-radius: 8px;
+      padding: 11px 24px; /* Scaled to perfectly balance the layout size with inputs */
+      text-align: center;
+      background: var(--bg-hover);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .file-dropzone:hover {
+      border-color: var(--brand-accent);
+      background: #fdfdfd;
+    }
+
+    .file-dropzone input[type="file"] {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .dropzone-text {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .dropzone-text strong {
+      color: var(--brand-accent);
+    }
+
+    /* CKEditor Custom Minimal Adjustments */
+    .ck-editor__creator {
+      width: 100%;
+    }
+    
+    .ck-editor__main .ck-content {
+      min-height: 250px;
+      font-family: 'Inter', sans-serif !important;
+      font-size: 0.875rem !important;
+      border-color: var(--border-flat) !important;
+      border-bottom-left-radius: 6px !important;
+      border-bottom-right-radius: 6px !important;
+    }
+
+    .ck.ck-toolbar {
+      border-color: var(--border-flat) !important;
+      border-top-left-radius: 6px !important;
+      border-top-right-radius: 6px !important;
+      background: var(--bg-hover) !important;
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 8px;
+    }
+
+    .btn-submit {
+      background: var(--brand-accent);
+      color: #ffffff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn-submit:hover {
+      opacity: 0.9;
+    }
+
+    /* --- RESPONSIVE MEDIA QUERIES --- */
+    @media (max-width: 768px) {
+      .mobile-header { display: flex; }
+      aside { transform: translateX(-100%); top: 60px; height: calc(100vh - 60px); }
+      aside.open { transform: translateX(0); }
+      main { margin-left: 0; padding: 92px 16px 40px 16px; }
+      .header-row { flex-direction: column; }
+      .title-area h1 { font-size: 1.75rem; }
+      .context-line { flex-direction: column; gap: 6px; }
+      .form-row { flex-direction: column; gap: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="mobile-header">
+    <a href="index.html" class="logo" style="margin-bottom:0;">LinkFlow<sup>TM</sup></a>
+    <button class="menu-toggle" id="menuBtn">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+    </button>
+  </div>
+
+  <aside id="sidebar">
+    <a href="index.html" class="logo">LinkFlow<sup>TM</sup></a>
+    <nav>
+      <div class="nav-label">Main</div>
+      <div class="nav-item" onclick="toggleDropdown('dd-workspace', this)">
+        <span style="display:flex;align-items:center;gap:8px;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Workspace
+        </span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="nav-dropdown" id="dd-workspace">
+        <a href="#" class="nav-sub-item">Overview</a>
+        <a href="#" class="nav-sub-item">Settings</a>
+      </div>
+
+      <div class="nav-item" onclick="toggleDropdown('dd-workflows', this)">
+        <span style="display:flex;align-items:center;gap:8px;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Workflows
+        </span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="nav-dropdown" id="dd-workflows">
+        <a href="#" class="nav-sub-item">Active Flows</a>
+        <a href="#" class="nav-sub-item">Automations</a>
+      </div>
+
+      <a href="#" class="nav-item active" style="justify-content:flex-start;gap:8px;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Resources
+      </a>
+
+      <div class="nav-item" onclick="toggleDropdown('dd-analytics', this)">
+        <span style="display:flex;align-items:center;gap:8px;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          Analytics
+        </span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="nav-dropdown" id="dd-analytics">
+        <a href="#" class="nav-sub-item">Reports</a>
+        <a href="#" class="nav-sub-item">Audit Logs</a>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <strong>Jimmy Sullivan</strong> Project Manager
+      <button class="logout-btn" onclick="alert('Logging out…')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Log Out
+      </button>
+    </div>
+  </aside>
+
+  <main>
+    <div class="header-row">
+      <div class="title-area">
+        <h1>Create Resource</h1>
+        <p>Configure pipeline variables and system configuration metadata</p>
+        <div class="context-line">
+          <span>Library &mdash; <strong>Shared</strong></span>
+        </div>
+      </div>
+      <div class="header-meta">
+        <span class="active-session-badge">● Active Session</span>
+      </div>
+    </div>
+
+    <form class="resource-form-container" onsubmit="event.preventDefault(); alert('Form submitted!');">
+      
+      <div class="form-group full-width">
+        <label for="resourceTitle">Resource Title / Pipeline Namespace</label>
+        <input type="text" id="resourceTitle" placeholder="e.g., Master Signal Ingestion Hub" required />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="resourceCategory">Tag Classification</label>
+          <input type="text" id="resourceCategory" placeholder="e.g., Schema, Kit, Template" />
+        </div>
+
+        <div class="form-group">
+          <label for="resourceDate">Pipeline Activation Date</label>
+          <input type="date" id="resourceDate" required />
+        </div>
+
+        <div class="form-group">
+          <label>Attach Configuration File</label>
+          <div class="file-dropzone">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" style="margin-bottom: 4px; vertical-align: middle;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span class="dropzone-text" id="fileLabel">Drop file here or <strong>browse</strong></span>
+            <input type="file" id="resourceFile" onchange="updateFileName(this)" />
+          </div>
+        </div>
+      </div>
+
+          <div class="form-row">
+        <div class="form-group">
+          <label for="resourceCategory">Tag Classification</label>
+          <input type="text" id="resourceCategory" placeholder="e.g., Schema, Kit, Template" />
+        </div>
+
+        <div class="form-group">
+          <label for="resourceDate">Pipeline Activation Date</label>
+          <input type="date" id="resourceDate" required />
+        </div>
+
+       
+      </div>
+
+      <div class="form-group full-width">
+        <label for="editor">Documentation & System Layout Context</label>
+        <textarea id="editor" placeholder="Describe the structural logic mapping..."></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-submit">Save Entries</button>
+      </div>
+
+    </form>
+  </main>
+
+  <script>
+    // Sidebar dropdowns
+    function toggleDropdown(id, el) {
+      const isOpen = el.classList.contains('open');
+      document.querySelectorAll('.nav-dropdown').forEach(d => d.classList.remove('open'));
+      document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) { document.getElementById(id).classList.add('open'); el.classList.add('open'); }
+    }
+
+    // Mobile drawer
+    const sidebar = document.getElementById('sidebar');
+    document.getElementById('menuBtn')?.addEventListener('click', e => { sidebar.classList.toggle('open'); e.stopPropagation(); });
+    document.addEventListener('click', e => { if (!sidebar.contains(e.target)) sidebar.classList.remove('open'); });
+
+    // File input rename utility
+    function updateFileName(input) {
+      const label = document.getElementById('fileLabel');
+      if (input.files && input.files.length > 0) {
+        label.textContent = `Selected: ${input.files[0].name}`;
+      } else {
+        label.innerHTML = 'Drop file here or <strong>browse</strong>';
+      }
+    }
+
+    // Initialize CKEditor 5 on the textarea element
+    ClassicEditor
+      .create(document.querySelector('#editor'), {
+        toolbar: [ 'heading', '|', 'bold', 'italic', 'link', 'bulletedList', 'numberedList', 'blockQuote', 'undo', 'redo' ]
+      })
+      .catch(error => {
+        console.error(error);
+      });
+  </script>
+</body>
+</html>

@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resources — LinkFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  
+  <style>
+    :root {
+      --bg-main: #ffffff;
+      --border-flat: #eaeaea;
+      --text-main: #111111;
+      --text-muted: #777777;
+      --brand-accent: #336443;
+      --bg-hover: #f9f9f9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: row;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* --- MOBILE HEADER BAR --- */
+    .mobile-header {
+      display: none;
+      width: 100%;
+      height: 60px;
+      border-bottom: 1px solid var(--border-flat);
+      background: #fff;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 100;
+      padding: 0 20px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .menu-toggle {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+
+    /* --- SIDEBAR --- */
+    aside {
+      width: 240px;
+      border-right: 1px solid var(--border-flat);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      height: 100vh;
+      left: 0;
+      top: 0;
+      padding: 32px 16px;
+      background: #fff;
+      transition: transform 0.3s ease;
+      z-index: 90;
+    }
+
+    .logo {
+      font-size: 1.15rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+      margin-bottom: 40px;
+      padding-left: 12px;
+    }
+
+    nav {
+      flex: 1;
+    }
+
+    .nav-label {
+      font-size: 0.725rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      padding: 12px;
+      font-weight: 500;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      border-radius: 6px;
+      transition: all 0.15s ease;
+      margin-bottom: 2px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .nav-item:hover, .nav-item.active {
+      color: var(--text-main);
+      background-color: var(--bg-hover);
+    }
+    
+    .nav-item.active {
+      font-weight: 500;
+    }
+
+    /* Dropdown chevron */
+    .nav-item .chevron {
+      width: 14px;
+      height: 14px;
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .nav-item.open .chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Dropdown sub-items */
+    .nav-dropdown {
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height 0.25s ease;
+    }
+
+    .nav-dropdown.open {
+      max-height: 200px;
+    }
+
+    .nav-sub-item {
+      display: block;
+      padding: 8px 12px 8px 28px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.825rem;
+      border-radius: 6px;
+      transition: all 0.15s ease;
+      margin-bottom: 1px;
+      position: relative;
+    }
+
+    .nav-sub-item::before {
+      content: '';
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--border-flat);
+    }
+
+    .nav-sub-item:hover {
+      color: var(--text-main);
+      background-color: var(--bg-hover);
+    }
+
+    .nav-sub-item:hover::before {
+      background: var(--brand-accent);
+    }
+
+    .nav-sub-item.active {
+      color: var(--brand-accent);
+      font-weight: 500;
+    }
+
+    .nav-sub-item.active::before {
+      background: var(--brand-accent);
+    }
+
+    /* Sidebar footer + logout */
+    .sidebar-footer {
+      padding: 12px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-flat);
+    }
+    .sidebar-footer strong {
+      color: var(--text-main);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .logout-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 9px 12px;
+      width: 100%;
+      background: none;
+      border: 1px solid var(--border-flat);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.825rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+    }
+
+    .logout-btn:hover {
+      background: #fff5f5;
+      border-color: #ffcdd2;
+      color: #c0392b;
+    }
+
+    .logout-btn svg {
+      flex-shrink: 0;
+    }
+
+    /* --- MAIN WORKSPACE --- */
+    main {
+      margin-left: 240px;
+      flex: 1;
+      padding: 60px;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 32px;
+    }
+
+    .title-area h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .title-area p {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: flex-start;
+      padding-top: 8px;
+    }
+
+    .active-session-badge {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--brand-accent);
+      background: #edf4ef;
+      border: 1px solid #c3dbc9;
+      padding: 4px 10px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .context-line {
+      display: flex;
+      gap: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px dashed var(--border-flat);
+      padding-top: 12px;
+    }
+
+    /* --- CONTROLS BAR --- */
+    .controls-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .search-wrapper {
+      position: relative;
+      flex: 1;
+      max-width: 380px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 14px 10px 36px;
+      font-family: inherit;
+      font-size: 0.875rem;
+      border: 1px solid var(--border-flat);
+      border-radius: 6px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--text-main);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+
+    .btn-action {
+      background: none;
+      border: 1px solid var(--border-flat);
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .btn-action:hover {
+      background: var(--bg-hover);
+    }
+
+    /* --- FILTER TABS --- */
+    .filter-tabs {
+      display: flex;
+      gap: 24px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border-flat);
+      padding-bottom: 12px;
+    }
+
+    .tab-link {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      position: relative;
+      padding-bottom: 12px;
+    }
+
+    .tab-link.active {
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .tab-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 1.5px;
+      background: var(--text-main);
+    }
+
+    /* --- TABLE --- */
+    .table-container {
+      width: 100%;
+      border: 1px solid var(--border-flat);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    th {
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--border-flat);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      background: var(--bg-hover);
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-flat);
+      color: var(--text-muted);
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: var(--bg-hover); }
+
+    .td-name { color: var(--text-main); font-weight: 500; font-size: 0.875rem; }
+    .td-tag  {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      border: 1px solid var(--border-flat);
+      padding: 1px 6px;
+      border-radius: 3px;
+    }
+    .td-meta { white-space: nowrap; font-size: 0.8rem; }
+
+    .open-link {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 500;
+      border: 1px solid var(--border-flat);
+      padding: 5px 12px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .open-link:hover { border-color: #999; }
+
+    /* empty state */
+    .no-results {
+      display: none;
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+    }
+
+    /* --- PAGINATION --- */
+    .pagination-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-flat);
+    }
+
+    .pagination-buttons { display: flex; gap: 4px; }
+
+    .pagination-buttons button {
+      padding: 5px 11px;
+      border: 1px solid var(--border-flat);
+      background: #fff;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.775rem;
+      color: var(--text-muted);
+    }
+    .pagination-buttons button:hover:not(:disabled) { border-color: #999; color: var(--text-main); }
+    .pagination-buttons button.active { background: var(--text-main); color: #fff; border-color: var(--text-main); }
+    .pagination-buttons button:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    /* --- RESPONSIVE MEDIA QUERIES --- */
+    @media (max-width: 768px) {
+      .mobile-header { display: flex; }
+      aside { transform: translateX(-100%); top: 60px; height: calc(100vh - 60px); }
+      aside.open { transform: translateX(0); }
+      main { margin-left: 0; padding: 92px 16px 40px 16px; }
+      .header-row { flex-direction: column; }
+      .title-area h1 { font-size: 1.75rem; }
+      .context-line { flex-direction: column; gap: 6px; }
+      .controls-bar { flex-direction: column; align-items: stretch; }
+      .search-wrapper { max-width: 100%; }
+      .pagination-footer { flex-direction: column; gap: 12px; text-align: center; }
+
+      /* --- TABLE → CARDS on mobile --- */
+      .table-container { border: none; background: transparent; }
+      table thead { display: none; }
+      table, tbody { display: block; }
+
+      tr.table-row {
+        display: block;
+        background: #fff;
+        border: 1px solid var(--border-flat);
+        border-radius: 8px;
+        padding: 14px 16px;
+        margin-bottom: 8px;
+      }
+      tbody tr:last-child td { border-bottom: 1px solid var(--border-flat); }
+      tbody tr:hover td { background: transparent; }
+
+      td {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        padding: 5px 0;
+        border-bottom: none;
+        font-size: 0.84rem;
+      }
+
+      td::before {
+        content: attr(data-label);
+        flex-shrink: 0;
+        width: 72px;
+        font-size: 0.68rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #aaa;
+      }
+
+      /* Name cell: no label, full width */
+      td:first-child { flex-direction: column; gap: 2px; padding-bottom: 10px; border-bottom: 1px solid var(--border-flat); margin-bottom: 4px; }
+      td:first-child::before { display: none; }
+
+      /* Action cell: push to right, no label */
+      td:last-child { justify-content: flex-end; padding-top: 10px; border-top: 1px solid var(--border-flat); margin-top: 4px; }
+      td:last-child::before { display: none; }
+
+      .pagination-footer { flex-direction: column; gap: 10px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="mobile-header">
+    <a href="index.html" class="logo" style="margin-bottom:0;">LinkFlow<sup>TM</sup></a>
+    <button class="menu-toggle" id="menuBtn">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+    </button>
+  </div>
+
+  <aside id="sidebar">
+    <a href="index.html" class="logo">LinkFlow<sup>TM</sup></a>
+    <nav>
+      <!-- Workspace dropdown -->
+      <div class="nav-label">Main</div>
+      <div class="nav-item" onclick="toggleDropdown('dd-workspace', this)">
+        <span style="display:flex;align-items:center;gap:8px;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Workspace
+        </span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="nav-dropdown" id="dd-workspace">
+        <a href="#" class="nav-sub-item">Overview</a>
+        <a href="#" class="nav-sub-item">Settings</a>
+      </div>
+
+      <!-- Workflows dropdown -->
+      <div class="nav-item" onclick="toggleDropdown('dd-workflows', this)">
+        <span style="display:flex;align-items:center;gap:8px;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Workflows
+        </span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="nav-dropdown" id="dd-workflows">
+        <a href="#" class="nav-sub-item">Active Flows</a>
+        <a href="#" class="nav-sub-item">Automations</a>
+      </div>
+
+      <!-- Resources (active, no dropdown needed) -->
+      <a href="#" class="nav-item active" style="justify-content:flex-start;gap:8px;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Resources
+      </a>
+
+      <!-- Analytics dropdown -->
+      <div class="nav-item" onclick="toggleDropdown('dd-analytics', this)">
+        <span style="display:flex;align-items:center;gap:8px;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          Analytics
+        </span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="nav-dropdown" id="dd-analytics">
+        <a href="#" class="nav-sub-item">Reports</a>
+        <a href="#" class="nav-sub-item">Audit Logs</a>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <strong>Jimmy Sullivan</strong> Project Manager
+      <button class="logout-btn" onclick="alert('Logging out…')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Log Out
+      </button>
+    </div>
+  </aside>
+
+  <main>
+    <div class="header-row">
+      <div class="title-area">
+        <h1>Resources</h1>
+        <p>Dynamic monitoring pipeline storage entries</p>
+        <div class="context-line">
+          <span>Library &mdash; <strong>Shared</strong></span>
+        </div>
+      </div>
+      <div class="header-meta">
+        <span class="active-session-badge">● Active Session</span>
+      </div>
+    </div>
+
+    <div class="filter-tabs">
+      <a href="#" class="tab-link active">All Files</a>
+    </div>
+
+    <div class="controls-bar">
+      <div class="search-wrapper">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" id="tableSearch" class="search-input" placeholder="Search entries..." />
+      </div>
+      <button class="btn-action">+ Upload File</button>
+    </div>
+
+    <div class="table-container">
+      <table id="resourcesTable">
+        <thead>
+          <tr>
+            <th style="width:28%">Name</th>
+            <th style="width:44%">Description</th>
+            <th style="width:16%">File · Age</th>
+            <th style="width:12%;text-align:right">Action</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+          <tr class="table-row">
+            <td data-label="Name"><span class="td-name">Master Service Agreement</span><br><span class="td-tag">Template</span></td>
+            <td data-label="Description">Standard corporate MSA template for inbound workflow automation.</td>
+            <td data-label="File · Age" class="td-meta">PDF · 3d ago</td>
+            <td data-label="Action" style="text-align:right"><a href="#" class="open-link">Open</a></td>
+          </tr>
+          <tr class="table-row">
+            <td data-label="Name"><span class="td-name">ZOROMI Brand Guidelines v2</span><br><span class="td-tag">Brand Kit</span></td>
+            <td data-label="Description">Core typography, interface tokens, and responsive color layouts.</td>
+            <td data-label="File · Age" class="td-meta">PDF · 2w ago</td>
+            <td data-label="Action" style="text-align:right"><a href="#" class="open-link">Open</a></td>
+          </tr>
+          <tr class="table-row">
+            <td data-label="Name"><span class="td-name">Brief Template v3</span><br><span class="td-tag">Template</span></td>
+            <td data-label="Description">Project scope layouts with technical variables and timeline mappings.</td>
+            <td data-label="File · Age" class="td-meta">DOC · 1w ago</td>
+            <td data-label="Action" style="text-align:right"><a href="#" class="open-link">Open</a></td>
+          </tr>
+          <tr class="table-row">
+            <td data-label="Name"><span class="td-name">Foliage Co Style Guide</span><br><span class="td-tag">Brand Kit</span></td>
+            <td data-label="Description">Web layout specs and vector tracking icons asset pack.</td>
+            <td data-label="File · Age" class="td-meta">ZIP · 1mo ago</td>
+            <td data-label="Action" style="text-align:right"><a href="#" class="open-link">Open</a></td>
+          </tr>
+          <tr class="table-row">
+            <td data-label="Name"><span class="td-name">Client Onboarding Checklist</span><br><span class="td-tag">Document</span></td>
+            <td data-label="Description">Standard procedures for welcoming new partners.</td>
+            <td data-label="File · Age" class="td-meta">XLS · 2mo ago</td>
+            <td data-label="Action" style="text-align:right"><a href="#" class="open-link">Open</a></td>
+          </tr>
+          <tr class="table-row">
+            <td data-label="Name"><span class="td-name">FluxEngine Data Map</span><br><span class="td-tag">Schema</span></td>
+            <td data-label="Description">JSON schemas outlining real-time event pipeline targets.</td>
+            <td data-label="File · Age" class="td-meta">JSON · 2d ago</td>
+            <td data-label="Action" style="text-align:right"><a href="#" class="open-link">Open</a></td>
+          </tr>
+          <tr class="table-row">
+            <td data-label="Name"><span class="td-name">Stripe Webhook Config</span><br><span class="td-tag">Tools</span></td>
+            <td data-label="Description">Validation tokens and active listener endpoints.</td>
+            <td data-label="File · Age" class="td-meta">TXT · 5d ago</td>
+            <td data-label="Action" style="text-align:right"><a href="#" class="open-link">Open</a></td>
+          </tr>
+          <tr class="table-row">
+            <td data-label="Name"><span class="td-name">Q3 Performance Audit</span><br><span class="td-tag">Analytics</span></td>
+            <td data-label="Description">Throughput breakdown showing workflow performance results.</td>
+            <td data-label="File · Age" class="td-meta">PDF · 3w ago</td>
+            <td data-label="Action" style="text-align:right"><a href="#" class="open-link">Open</a></td>
+          </tr>
+          <tr class="table-row">
+            <td data-label="Name"><span class="td-name">API Routing Layout</span><br><span class="td-tag">Document</span></td>
+            <td data-label="Description">Gateway mapping docs for microservice signal ingestion paths.</td>
+            <td data-label="File · Age" class="td-meta">PDF · 1mo ago</td>
+            <td data-label="Action" style="text-align:right"><a href="#" class="open-link">Open</a></td>
+          </tr>
+          <tr class="table-row">
+            <td data-label="Name"><span class="td-name">SOC 2 Security Log</span><br><span class="td-tag">Audit</span></td>
+            <td data-label="Description">Trace logs and system role access control compliance reviews.</td>
+            <td data-label="File · Age" class="td-meta">CSV · 1mo ago</td>
+            <td data-label="Action" style="text-align:right"><a href="#" class="open-link">Open</a></td>
+          </tr>
+          <tr class="table-row">
+            <td data-label="Name"><span class="td-name">Marketing Vector Pack</span><br><span class="td-tag">Images</span></td>
+            <td data-label="Description">High-res brand logos and asset variations for landing pages.</td>
+            <td data-label="File · Age" class="td-meta">AI · 2mo ago</td>
+            <td data-label="Action" style="text-align:right"><a href="#" class="open-link">Open</a></td>
+          </tr>
+          <tr class="table-row">
+            <td data-label="Name"><span class="td-name">User Flow Diagrams</span><br><span class="td-tag">Design</span></td>
+            <td data-label="Description">Architecture blueprints mapping complex user trigger flows.</td>
+            <td data-label="File · Age" class="td-meta">FIG · 2mo ago</td>
+            <td data-label="Action" style="text-align:right"><a href="#" class="open-link">Open</a></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div id="noResults" class="no-results">No resources match your search.</div>
+
+      <div class="pagination-footer">
+        <span id="paginationInfo"></span>
+        <div class="pagination-buttons" id="paginationBtns"></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Sidebar dropdowns
+    function toggleDropdown(id, el) {
+      const isOpen = el.classList.contains('open');
+      document.querySelectorAll('.nav-dropdown').forEach(d => d.classList.remove('open'));
+      document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) { document.getElementById(id).classList.add('open'); el.classList.add('open'); }
+    }
+
+    // Mobile drawer
+    const sidebar = document.getElementById('sidebar');
+    document.getElementById('menuBtn')?.addEventListener('click', e => { sidebar.classList.toggle('open'); e.stopPropagation(); });
+    document.addEventListener('click', e => { if (!sidebar.contains(e.target)) sidebar.classList.remove('open'); });
+
+    // Table: search + pagination
+    const PER_PAGE = 10;
+    let page = 1, rows = [], filtered = [];
+
+    function render() {
+      const total = filtered.length;
+      const start = (page - 1) * PER_PAGE;
+      const end   = Math.min(start + PER_PAGE, total);
+
+      rows.forEach(r => r.hidden = true);
+      filtered.slice(start, end).forEach(r => r.hidden = false);
+
+      document.getElementById('noResults').style.display = total ? 'none' : 'block';
+      document.getElementById('paginationInfo').innerHTML =
+        total ? `Showing <strong>${start + 1}–${end}</strong> of ${total}` : '';
+
+      const btns = document.getElementById('paginationBtns');
+      const pages = Math.ceil(total / PER_PAGE);
+      btns.innerHTML = '';
+      const mk = (label, pg, disabled, active) => {
+        const b = Object.assign(document.createElement('button'), { textContent: label, disabled });
+        if (active) b.classList.add('active');
+        b.onclick = () => { page = pg; render(); };
+        btns.appendChild(b);
+      };
+      mk('← Prev', page - 1, page === 1, false);
+      for (let i = 1; i <= pages; i++) mk(i, i, false, i === page);
+      mk('Next →', page + 1, page === pages || pages === 0, false);
+    }
+
+    document.getElementById('tableSearch').addEventListener('input', function () {
+      const q = this.value.toLowerCase();
+      filtered = rows.filter(r => r.textContent.toLowerCase().includes(q));
+      page = 1;
+      render();
+    });
+
+    rows = filtered = [...document.querySelectorAll('.table-row')];
+    render();
+  </script>
+</body>
+</html>
